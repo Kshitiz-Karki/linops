@@ -87,6 +87,7 @@ gui_pkgs=(
   waypaper
   # brave-browser
   brave-origin
+  foot
 )
 sudo dnf install -y "${gui_pkgs[@]}"
 # zed editor

@@ -20,8 +20,8 @@ filename="$3"
 if [[ -d "$path" ]]; then
   echo "✅ '$path' is a valid directory."
   if [[ "$1" == "region" ]]; then
-    # grim -g "$(slurp)" "$path"/"$filename".png #add for niri
-    grimshot save area "$path"/"$filename".png
+    grim -g "$(slurp)" "$path"/"$filename".png #for niri
+    # grimshot save area "$path"/"$filename".png #for sway
   elif [[ "$1" == "window" ]]; then
     grimshot save window "$path"/"$filename".png
   else

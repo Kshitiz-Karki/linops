@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-KEYBINDS_FILE="$HOME/.config/niri/binds.kdl"
+KEYBINDS_FILE="$HOME/.config/niri/dms/binds.kdl"
 
 awk '
 /hotkey-overlay-title="/ {
