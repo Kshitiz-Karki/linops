@@ -26,8 +26,6 @@ sys_pkgs=(
   papirus-icon-theme
   jetbrains-mono-fonts
   gtklock
-  # wiremix
-  # pamixer
 )
 sudo dnf install -y "${sys_pkgs[@]}"
 # *************************CLI PAKAGES/DEV TOOLS*************************
@@ -122,5 +120,25 @@ flatpaks=(
   com.rustdesk.RustDesk # for screen share and control using tailscale, needs i3 window manager
   # com.saivert.pwvucontrol
 )
-
 flatpak install --noninteractive flathub "${flatpaks[@]}"
+
+flatpak install flathub net.ankiweb.Anki
+flatpak install flathub org.gnome.World.PikaBackup
+flatpak install flathub com.github.tchx84.Flatseal
+
+#mangowm
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+sudo dnf install mangowm
+sudo dnf install xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
+sudo dnf install noctalia
+
+# https://mangowm.github.io/docs/wm/configuration/xdg-portals#gnome-keyring
+sudo dnf install gnome-keyring
+Add the following to ~/.config/xdg-desktop-portal/mango-portals.conf:
+
+[preferred]
+default=gtk
+org.freedesktop.impl.portal.ScreenCast=wlr
+org.freedesktop.impl.portal.Screenshot=wlr
+org.freedesktop.impl.portal.Secret=gnome-keyring
+org.freedesktop.impl.portal.Inhibit=none
