@@ -22,7 +22,7 @@ declare -A names=(
 input=$(
   for bang in "${!bangs[@]}"; do
     printf "%s    %s\n" "$bang" "${names[$bang]}"
-  done | sort | rofi -dmenu -matching fuzzy -i -p "Web search"
+  done | sort | rofi -dmenu -matching fuzzy -i -p "Web search" -theme-str "window { width: 30%; height: 20%; }"
 )
 
 # Exit if empty
@@ -51,9 +51,9 @@ if [[ -z "$query" && -n "$bang" ]]; then
   #  -n - checks if string is non-empty
   # default case: perform brave search
   xdg-open "https://search.brave.com/search?q=$bang"
-  if [ "$XDG_CURRENT_DESKTOP" = "sway" ] || pgrep -x sway >/dev/null; then
-    swaymsg workspace 1
-  fi
+  #if [ "$XDG_CURRENT_DESKTOP" = "sway" ] || pgrep -x sway >/dev/null; then
+  #  swaymsg workspace 1
+  #fi
   exit 0
 fi
 
@@ -66,9 +66,6 @@ url_template="${bangs[$bang]}"
 printf -v url "$url_template" "${query// /+}"
 
 xdg-open "$url"
-if [ "$XDG_CURRENT_DESKTOP" = "sway" ] || pgrep -x sway >/dev/null; then
-  swaymsg workspace 1
-fi
-# query=$(
-#   printf "" | fuzzel --config="$HOME/.config/fuzzel/web-search.ini" --dmenu
-# )
+#if [ "$XDG_CURRENT_DESKTOP" = "sway" ] || pgrep -x sway >/dev/null; then
+#  swaymsg workspace 1
+#fi

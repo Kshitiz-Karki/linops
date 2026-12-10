@@ -9,7 +9,7 @@ function tmux_sessions() {
 chosen=$( (
   echo "Create new session…"
   tmux_sessions
-) | rofi -dmenu -i -p "Tmux sessions" -matching fuzzy)
+) | rofi -dmenu -i -p "Tmux sessions" -matching fuzzy -theme-str "window { width: 30%; height: 20%; }")
 
 if [[ x"Create new session…" = x"${chosen}" ]]; then
   name=$(

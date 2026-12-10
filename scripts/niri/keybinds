@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-KEYBINDS_FILE="$HOME/.config/niri/dms/binds.kdl"
+KEYBINDS_FILE="$HOME/.config/niri/cfg/keybinds.kdl"
 
 awk '
 /hotkey-overlay-title="/ {
@@ -19,4 +19,4 @@ awk '
 }
 ' "$KEYBINDS_FILE" |
   rofi -dmenu -i -p "Niri Keybinds" \
-    -theme-str "window { width: 55%; height: 80%; }"
+    -theme-str "window { width: 50%; }"

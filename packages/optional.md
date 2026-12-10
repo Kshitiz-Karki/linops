@@ -39,7 +39,7 @@ sudo dnf install -y fuse-libs
 
 # integrate AppImages with the system menu
 ```sh
-flatpak install it.mijorus.gearlever #uncomment when using AppImages
+flatpak install it.mijorus.gearlever
 ```
 
 
@@ -58,8 +58,7 @@ sudo dnf remove \
   rhythmbox \
   malcontent-control \
   decibels \
-  showtime \
-  firefox fedora-bookmarks
+  showtime
 ```
 
 

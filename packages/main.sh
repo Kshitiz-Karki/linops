@@ -82,7 +82,8 @@ gui_pkgs=(
 sudo dnf install -y "${gui_pkgs[@]}"
 
 # editors
-curl -f https://zed.dev/install.sh | sh
+curl -f https://zed.dev/install.sh | sh #zed
+curl -fsSL https://raw.githubusercontent.com/sinelaw/fresh/refs/heads/master/scripts/install.sh | sh #fresh
 
 # install nwg-look
 # 1. copr - https://copr.fedorainfracloud.org/coprs/tofik/nwg-shell/
