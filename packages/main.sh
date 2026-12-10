@@ -10,9 +10,9 @@ EOF
 
 sudo dnf update -y
 sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing
-sudo dnf group upgrade -y multimedia
-sudo dnf group upgrade -y core
+#sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing
+#sudo dnf group upgrade -y multimedia
+#sudo dnf group upgrade -y core
 
 # install terra respository
 # sudo dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
@@ -21,11 +21,9 @@ sudo dnf group upgrade -y core
 
 # *************************SYSTEM PAKAGES*************************
 sys_pkgs=(
-  fwupd
-  flatpak
+  #fwupd
+  #flatpak
   papirus-icon-theme
-  jetbrains-mono-fonts
-  gtklock
 )
 sudo dnf install -y "${sys_pkgs[@]}"
 # *************************CLI PAKAGES/DEV TOOLS*************************
@@ -33,7 +31,7 @@ sudo dnf copr enable -y atim/starship
 sudo dnf copr enable -y lilay/topgrade
 # sudo dnf copr enable -y jdxcode/mise
 # neovim minimal
-sudo dnf install -y neovim python3-neovim
+#sudo dnf install -y neovim python3-neovim
 cli_dev_pkgs=(
   starship
   eza
@@ -49,7 +47,6 @@ cli_dev_pkgs=(
   topgrade
   # mise
   # aria2c
-  # cliphist
 )
 sudo dnf install -y "${cli_dev_pkgs[@]}"
 
@@ -57,12 +54,13 @@ printf "%b\n" "${YELLOW}Install bin - binary manager ...${RC}"
 # install bin - binary manager (https://github.com/marcosnils/bin)
 # usage example - https://github.com/marcosnils/bin#-commands-reference
 cd ~/Downloads
-VERSION_BIN=$(gh release view --repo marcosnils/bin --json tagName --jq '.tagName | ltrimstr("v")')
-wget -qO bin "https://github.com/marcosnils/bin/releases/download/v${VERSION_BIN}/bin_${VERSION_BIN}_linux_amd64"
-chmod u+x bin
-./bin install github.com/marcosnils/bin
+curl -fsSL https://marcosnils.github.io/bin/install.sh | sh
+#VERSION_BIN=$(gh release view --repo marcosnils/bin --json tagName --jq '.tagName | ltrimstr("v")')
+#wget -qO bin "https://github.com/marcosnils/bin/releases/download/v${VERSION_BIN}/bin_${VERSION_BIN}_linux_amd64"
+#chmod u+x bin
+#./bin install github.com/marcosnils/bin
 rm bin
-cd -
+#cd -
 
 #install surge - TUI download manager
 # bin install github.com/SurgeDM/Surge
@@ -70,28 +68,21 @@ cd -
 # nerd fonts installer & updater
 # https://github.com/getnf/getnf
 curl -fsSL https://raw.githubusercontent.com/getnf/getnf/main/install.sh | bash
-getnf -i CascadiaMono
-
-# opencode
-curl -fsSL https://opencode.ai/install | bash
+getnf -i Iosevka,IosevkaTerm,JetBrainsMono
 
 # *****************************GUI PAKAGES*****************************
-sudo dnf copr enable lionheartp/Hyprland # waypaper
 #brave browser
 sudo dnf install -y dnf-plugins-core
 sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 gui_pkgs=(
   chromium-browser
-  waypaper
-  # brave-browser
   brave-origin
   foot
 )
 sudo dnf install -y "${gui_pkgs[@]}"
-# zed editor
-curl -f https://zed.dev/install.sh | sh
 
-source "${REPO_PATH}/packages/anki.sh"
+# editors
+curl -f https://zed.dev/install.sh | sh
 
 # install nwg-look
 # 1. copr - https://copr.fedorainfracloud.org/coprs/tofik/nwg-shell/
@@ -115,27 +106,21 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
 #install flatpaks
 flatpaks=(
   md.obsidian.Obsidian
-  com.github.tchx84.Flatseal
-  org.gnome.DejaDup
-  com.rustdesk.RustDesk # for screen share and control using tailscale, needs i3 window manager
-  # com.saivert.pwvucontrol
+  net.ankiweb.Anki
+  org.gnome.World.PikaBackup
+  #com.github.tchx84.Flatseal
+  #com.rustdesk.RustDesk # for screen share and control using tailscale, needs i3 window manager
 )
 flatpak install --noninteractive flathub "${flatpaks[@]}"
-
-flatpak install flathub net.ankiweb.Anki
-flatpak install flathub org.gnome.World.PikaBackup
-flatpak install flathub com.github.tchx84.Flatseal
 
 #mangowm
 sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 sudo dnf install mangowm
 sudo dnf install xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 sudo dnf install noctalia
-
 # https://mangowm.github.io/docs/wm/configuration/xdg-portals#gnome-keyring
 sudo dnf install gnome-keyring
-Add the following to ~/.config/xdg-desktop-portal/mango-portals.conf:
-
+# Add the following to ~/.config/xdg-desktop-portal/mango-portals.conf:
 [preferred]
 default=gtk
 org.freedesktop.impl.portal.ScreenCast=wlr
