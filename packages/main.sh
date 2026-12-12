@@ -82,8 +82,28 @@ gui_pkgs=(
 sudo dnf install -y "${gui_pkgs[@]}"
 
 # editors
-curl -f https://zed.dev/install.sh | sh #zed
-curl -fsSL https://raw.githubusercontent.com/sinelaw/fresh/refs/heads/master/scripts/install.sh | sh #fresh
+# terminal: fresh/evil-helix
+# GUI: zed/vscode
+## fresh
+curl -fsSL https://raw.githubusercontent.com/sinelaw/fresh/refs/heads/master/scripts/install.sh | sh
+## zed
+curl -f https://zed.dev/install.sh | sh
+## vscode
+
+## helix/evil-helix
+# helix modal editing differs from vim, which is a caveat because other editors like zed, vscode, fresh, ... use vim
+# fix for helix grammar fetch issue: put below the top of .config/helix/languages.toml, https://github.com/helix-editor/helix/issues/15464
+# use-grammars = { except = ["erlang", "templ", "kotlin", "vhdl", "gotmpl"] }
+sudo dnf install helix
+brew install evil-helix # automatic package update
+# manual - no automatic updates
+cd /opt
+sudo curl -Lo helix.tar.gz https://github.com/usagi-flow/evil-helix/releases/download/release-<VERSION>/evil-helix-<ARCH>-<OS>.tar.gz
+sudo tar -xf helix.tar.gz
+cd /usr/local/bin
+sudo ln -sv /opt/helix/hx .
+## neovim
+
 
 # install nwg-look
 # 1. copr - https://copr.fedorainfracloud.org/coprs/tofik/nwg-shell/
@@ -128,3 +148,45 @@ org.freedesktop.impl.portal.ScreenCast=wlr
 org.freedesktop.impl.portal.Screenshot=wlr
 org.freedesktop.impl.portal.Secret=gnome-keyring
 org.freedesktop.impl.portal.Inhibit=none
+
+#homebrew (install directly on the host machine, use for packages that fedora/host OS does not ship natively)
+# https://docs.brew.sh/Homebrew-on-Linux
+sudo dnf group install development-tools
+sudo dnf install procps-ng curl file
+# https://brew.sh/
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+# https://docs.brew.sh/Homebrew-on-Linux
+echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.bashrc # Use ~/.zshrc instead of ~/.bashrc when zsh is your login shell.
+# sanity check
+brew install hello
+brew doctor
+brew list
+brew install evil-helix
+
+# distrobox (caveat: depending upon the app, more packages/dependencies may need to be installed (find the same from chatgpt or any other ai); host and guest shell (bash/zsh) configs mismatch)
+sudo dnf install distrobox # dependency: podman / docker, podman is already installed in fedora 45
+distrobox create --name ubuntu-lts --image ubuntu:26.04
+distrobox enter ubuntu-lts
+distrobox enter test -- command-to-execute # Execute a command in a distrobox
+distrobox list
+distrobox stop test
+distrobox rm test
+# https://computingforgeeks.com/install-distrobox-toolbox-fedora/
+# Export apps and binaries to the Fedora host
+distrobox enter ubuntu26 -- distrobox-export --app htop
+distrobox-export --app <app-name>
+distrobox enter ubuntu26 -- distrobox-export --bin /usr/bin/jq --export-path ~/.local/bin
+# Remove an export
+distrobox enter ubuntu26 -- distrobox-export --bin /usr/bin/jq --export-path ~/.local/bin --delete
+distrobox enter ubuntu26 -- distrobox-export --app htop --delete
+
+# freebuff ai
+# docs:
+#    https://docs.freebuff.page/install/
+#    cli: https://docs.freebuff.page/cli/
+#    github: https://github.com/CodebuffAI/freebuff
+# download first the appimage from https://freebuff.com/app-builder
+sudo dnf install -y fuse-libs
+flatpak install it.mijorus.gearlever
+# then move the appimage from the Downloads folder to the gearlever flatpak app
+

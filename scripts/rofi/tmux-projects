@@ -19,7 +19,7 @@ projects="$(
   } | sed "s|^$PREFIX/||"
 )"
 
-chosen="$(printf '%s\n' $projects | rofi -dmenu -i -p 'Projects:' -matching fuzzy -theme-str "window { width: 30%; height: 20%; }")"
+chosen="$(printf '%s\n' $projects | rofi -dmenu -i -p 'Projects' -matching fuzzy -theme-str "window { width: 30%; height: 20%; }")"
 
 [ -n "$chosen" ] || exit 0
 
