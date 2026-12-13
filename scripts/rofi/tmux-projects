@@ -13,7 +13,7 @@ projects="$(
     # find "$HOME/Documents/github" -mindepth 1 -maxdepth 1 -type d
     printf '%s\n' \
       "/usr/share/sway/config.d" \
-      "$HOME/dotfiles" \
+      "$HOME/.config" \
       "$HOME/Documents/obsidian" \
       "$HOME/Projects/linops"
   } | sed "s|^$PREFIX/||"

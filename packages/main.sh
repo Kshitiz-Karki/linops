@@ -35,7 +35,8 @@ sudo dnf copr enable -y lilay/topgrade
 cli_dev_pkgs=(
   starship
   eza
-  fzf ripgrep fd neovim luarocks tree-sitter-cli
+  # fzf ripgrep fd neovim luarocks tree-sitter-cli # lazyvim - https://www.lazyvim.org/#%EF%B8%8F-requirements
+  neovim tree-sitter-cli ripgrep # nvchad - https://nvchad.com/docs/quickstart/install
   bat
   btop
   tldr
@@ -190,3 +191,7 @@ sudo dnf install -y fuse-libs
 flatpak install it.mijorus.gearlever
 # then move the appimage from the Downloads folder to the gearlever flatpak app
 
+# linuxToys, https://github.com/psygreg/linuxtoys
+sudo dnf copr enable psygreg/linuxtoys
+sudo dnf install linuxtoys
+# or curl -fsSL https://linux.toys/install.sh | bash

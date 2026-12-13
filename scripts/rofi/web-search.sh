@@ -10,19 +10,19 @@ declare -A bangs=(
 )
 
 declare -A names=(
+  ["lide"]="linguee"
   ["gg"]="google"
   ["yt"]="youtube"
   ["gh"]="github"
   ["nv"]="netzverb"
-  ["lide"]="linguee"
   ["db"]="duckduckgo bangs"
 )
 
 # Prompt user via rofi
 input=$(
   for bang in "${!bangs[@]}"; do
-    printf "%s    %s\n" "$bang" "${names[$bang]}"
-  done | sort | rofi -dmenu -matching fuzzy -i -p "Web search" -theme-str "window { width: 30%; height: 20%; }"
+    printf "%-10s       %s\n" "$bang" "${names[$bang]}"
+  done | sort | rofi -dmenu -matching fuzzy -i -p "Web search" -theme-str "window { width: 30%; height: 35%; }"
 )
 
 # Exit if empty

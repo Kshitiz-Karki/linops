@@ -18,5 +18,5 @@ awk '
     }
 }
 ' "$KEYBINDS_FILE" |
-  rofi -dmenu -i -p "Niri Keybinds" \
+  rofi -dmenu -i -p "Search" \
     -theme-str "window { width: 50%; height: 60%; }"
