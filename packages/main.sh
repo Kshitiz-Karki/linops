@@ -195,3 +195,25 @@ flatpak install it.mijorus.gearlever
 sudo dnf copr enable psygreg/linuxtoys
 sudo dnf install linuxtoys
 # or curl -fsSL https://linux.toys/install.sh | bash
+
+# cliamp
+curl -fsSL https://cliamp.stream/install.sh | sh
+# cliamp setup - for setting themes, etc
+
+# omniroute
+# install mise, then nodejs and npm
+# https://mise.jdx.dev/installing-mise.html#shell-specific-installation-activation
+curl -fsSL https://mise.run/zsh | sh
+# adds activation to ${ZDOTDIR:-$HOME}/.zshrc
+curl -fsSL https://mise.run/bash | sh
+# adds activation to ~/.bashrc
+curl -fsSL https://mise.run/fish | sh
+# adds activation to ~/.config/fish/config.fish
+mise use --global node@26 #use current nodejs lts version
+# Install omniroute using npm
+npm install -g omniroute
+
+#ghostty
+sudo dnf copr enable scottames/ghostty
+sudo dnf install ghostty
+
