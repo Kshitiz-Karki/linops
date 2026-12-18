@@ -1,6 +1,6 @@
 #!/bin/bash
 
-TERMINAL=foot
+# TERMINAL=foot
 BLUETUI=bluetui-v0.8.1
 NMTUI=nmtui-go_0.2.7
 SUPER=
@@ -13,7 +13,7 @@ labels=(
   # "  Audio                     [$SUPER + Alt + a]"
   # "  Wifi                      [$SUPER + Alt + w]"
   # "     projects                      [ $SUPER  + Alt +  P ]"
-  "     tmux sessions                 [ $SUPER  + Shift +  X ]"
+  # "     tmux sessions                 [ $SUPER  + Shift +  X ]"
   "     linutil                       [ $SUPER  + Shift +  L ]"
 )
 
@@ -32,6 +32,6 @@ case "${choice,,}" in
 # *audio*) pidof wiremix || $TERMINAL --app-id=wiremix -e /usr/bin/wiremix ;;
 # *wifi*) pidof $NMTUI || $TERMINAL --app-id=nmtui-go -e ~/.local/bin/$NMTUI ;;
 # *projects*) $SCRIPTS_PATH_LAUNCHER/tmux-projects ;;
-*sessions*) $SCRIPTS_PATH_LAUNCHER/tmux-sessions ;;
+# *sessions*) $SCRIPTS_PATH_LAUNCHER/tmux-sessions ;;
 *linutil*) $SCRIPTS_PATH_LAUNCHER/linutil ;;
 esac

@@ -38,7 +38,7 @@ cli_dev_pkgs=(
   # fzf ripgrep fd neovim luarocks tree-sitter-cli # lazyvim - https://www.lazyvim.org/#%EF%B8%8F-requirements
   neovim tree-sitter-cli ripgrep # nvchad - https://nvchad.com/docs/quickstart/install
   bat
-  btop
+  btop fastfetch
   tldr
   trash-cli
   zoxide
@@ -70,6 +70,8 @@ rm bin
 # https://github.com/getnf/getnf
 curl -fsSL https://raw.githubusercontent.com/getnf/getnf/main/install.sh | bash
 getnf -i Iosevka,IosevkaTerm,JetBrainsMono
+# Inter font
+sudo dnf install rsms-inter-fonts
 
 # *****************************GUI PAKAGES*****************************
 #brave browser
@@ -213,7 +215,11 @@ mise use --global node@26 #use current nodejs lts version
 # Install omniroute using npm
 npm install -g omniroute
 
-#ghostty
-sudo dnf copr enable scottames/ghostty
-sudo dnf install ghostty
 
+# freellmapi #https://github.com/tashfeenahmed/freellmapi
+# install docker first - https://docs.docker.com/engine/install/fedora/#install-using-the-repository
+printf 'ENCRYPTION_KEY=%s\nPORT=3001\n' \
+  "$(openssl rand -hex 32)" > .env
+sudo docker compose up -d
+# check if freellmapi using docker is running
+sudo docker compose ps
